@@ -1,0 +1,6 @@
+{
+  "name": "中央大學二手交易平台",
+  "description": "A high-fidelity safe secondhand marketplace specifically customized for National Central University (NCU) students with bilingual toggle and AI-powered bargaining & description generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

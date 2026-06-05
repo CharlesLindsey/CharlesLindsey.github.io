@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with roles and credentials mapped from Google login",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "avatar": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "studentId": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "listingsCount": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "favoritesCount": { "type": "number" },
+        "carbonSavedKg": { "type": "number" },
+        "waterSavedL": { "type": "number" },
+        "wasteDivertedKg": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Second-hand product listing on the market",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "condition": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "image": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "sellerEmail": { "type": "string" },
+        "views": { "type": "number" },
+        "likes": { "type": "number" },
+        "time": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "price", "condition", "sellerId", "status"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "A communication channel between two users for a specific product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "productPrice": { "type": "number" },
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageTime": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "productId", "buyerId", "sellerId"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single text message inside a chat thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "time": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of all platform users"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "All secondhand items listed on NCU campus"
+    },
+    "chatThreads/{threadId}": {
+      "schema": "ChatThread",
+      "description": "Active chat threads mapping buyers and sellers"
+    },
+    "chatThreads/{threadId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages historical index within a thread"
+    }
+  }
+}
